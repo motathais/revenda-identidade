@@ -1,0 +1,19 @@
+# Cluster local (kind) e validação de implantação no CI. Usa a imagem construída na
+# própria máquina e carregada no cluster com "kind load docker-image".
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+images:
+  - name: revenda/identidade
+    newName: revenda/identidade
+    newTag: local
+
+patches:
+  - target: { kind: Deployment, name: identidade }
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1

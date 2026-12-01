@@ -1,0 +1,9 @@
+        # Namespace do contexto de Identidade. Guarda os dados pessoais dos compradores
+# e fica separado do namespace de vendas: segredos e banco não são visíveis de lá.
+        apiVersion: v1
+        kind: Namespace
+        metadata:
+          name: revenda-identidade
+          labels:
+            app.kubernetes.io/part-of: revenda
+            pod-security.kubernetes.io/enforce: baseline

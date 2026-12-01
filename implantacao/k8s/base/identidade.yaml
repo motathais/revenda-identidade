@@ -1,0 +1,124 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: identidade-config
+  namespace: revenda-identidade
+data:
+  AMBIENTE: producao
+  NIVEL_LOG: INFO
+  JWT_EMISSOR: revenda-identidade
+  JWT_AUDIENCIA: revenda-api
+  JWT_VALIDADE_SEGUNDOS: "3600"
+  ADMIN_EMAIL: admin@revenda.com
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: identidade
+  namespace: revenda-identidade
+  labels: { app: identidade }
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector:
+    matchLabels: { app: identidade }
+  template:
+    metadata:
+      labels: { app: identidade, app.kubernetes.io/part-of: revenda }
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      # Aplica as migrações antes de o serviço subir. Várias réplicas não
+      # conflitam porque o env.py do Alembic usa um advisory lock do PostgreSQL.
+      initContainers:
+        - name: migracao
+          image: revenda/identidade
+          command: ["alembic", "upgrade", "head"]
+          env:
+            - name: SENHA_BANCO
+              valueFrom: { secretKeyRef: { name: identidade-segredos, key: SENHA_BANCO } }
+            - name: URL_BANCO
+              value: postgresql+psycopg://identidade:$(SENHA_BANCO)@identidade-db:5432/identidade
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 256Mi }
+      containers:
+        - name: identidade
+          image: revenda/identidade
+          ports:
+            - { name: http, containerPort: 8000 }
+          envFrom:
+            - configMapRef: { name: identidade-config }
+          env:
+            - name: SENHA_BANCO
+              valueFrom: { secretKeyRef: { name: identidade-segredos, key: SENHA_BANCO } }
+            - name: URL_BANCO
+              value: postgresql+psycopg://identidade:$(SENHA_BANCO)@identidade-db:5432/identidade
+            - name: CHAVE_PRIVADA_JWT
+              valueFrom: { secretKeyRef: { name: identidade-segredos, key: CHAVE_PRIVADA_JWT } }
+            - name: ADMIN_SENHA
+              valueFrom: { secretKeyRef: { name: identidade-segredos, key: ADMIN_SENHA } }
+          startupProbe:
+            httpGet: { path: /identidade/saude/vivo, port: http }
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /identidade/saude/pronto, port: http }
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /identidade/saude/vivo, port: http }
+            periodSeconds: 10
+          resources:
+            requests: { cpu: 100m, memory: 128Mi }
+            limits: { cpu: "1", memory: 384Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: identidade
+  namespace: revenda-identidade
+  labels: { app: identidade }
+spec:
+  selector: { app: identidade }
+  ports:
+    - { name: http, port: 8000, targetPort: http }
+---
+# O serviço de identidade só recebe tráfego do ponto de entrada (usuários) e do serviço
+# de vendas (que consulta apenas o endpoint público de chaves JWKS).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: identidade-acesso
+  namespace: revenda-identidade
+spec:
+  podSelector:
+    matchLabels: { app: identidade }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: revenda-entrada }
+        - namespaceSelector:
+            matchLabels: { kubernetes.io/metadata.name: revenda-vendas }
+      ports:
+        - { protocol: TCP, port: 8000 }
