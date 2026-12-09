@@ -1,10 +1,3 @@
-"""Implementação do repositório de usuários com SQLAlchemy.
-
-O repositório converte entre o modelo do banco (UsuarioModelo) e a entidade de
-domínio (Usuario). Dessa forma o domínio não depende do ORM e o ORM não vaza para
-os casos de uso.
-"""
-
 from datetime import UTC
 from uuid import UUID
 

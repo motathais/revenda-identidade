@@ -1,10 +1,3 @@
-"""Formato das requisições e respostas da API.
-
-Os campos da resposta do login (access_token, token_type e expires_in) seguem os
-nomes definidos pela especificação OAuth 2.0 (RFC 6749), que bibliotecas e
-frontends já esperam. Por isso ficam em inglês.
-"""
-
 from datetime import datetime
 from uuid import UUID
 

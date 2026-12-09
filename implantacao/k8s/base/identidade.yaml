@@ -35,8 +35,6 @@ spec:
         runAsUser: 10001
         runAsGroup: 10001
         seccompProfile: { type: RuntimeDefault }
-      # Aplica as migrações antes de o serviço subir. Várias réplicas não
-      # conflitam porque o env.py do Alembic usa um advisory lock do PostgreSQL.
       initContainers:
         - name: migracao
           image: revenda/identidade

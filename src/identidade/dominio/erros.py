@@ -1,11 +1,3 @@
-"""Erros de domínio do contexto de Identidade.
-
-Cada erro carrega um código estável (usado pela API para montar a resposta) e uma
-mensagem legível. As classes base agrupam os erros por natureza, o que permite à
-camada HTTP traduzir para o status correto sem conhecer cada erro individualmente.
-"""
-
-
 class ErroDominio(Exception):
     codigo = "erro_dominio"
 

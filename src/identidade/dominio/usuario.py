@@ -1,11 +1,3 @@
-"""Entidade Usuario do contexto de Identidade.
-
-Um usuário pode ser um comprador (COMPRADOR) ou um funcionário da revenda
-(ADMINISTRADOR). Compradores precisam de CPF, pois a compra de um veículo exige
-identificação. Administradores são criados apenas internamente, na subida do
-serviço, e nunca pela API pública.
-"""
-
 from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID, uuid4

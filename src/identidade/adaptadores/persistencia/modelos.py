@@ -1,10 +1,3 @@
-"""Mapeamento das tabelas do banco de identidade.
-
-Este banco guarda os dados pessoais dos compradores e fica isolado do banco de
-vendas. O serviço de vendas nunca acessa esta tabela, ele conhece apenas o
-identificador do usuário presente no token.
-"""
-
 import uuid
 from datetime import datetime
 

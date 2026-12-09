@@ -9,13 +9,6 @@ from identidade.dominio.objetos_valor import Email
 
 
 class AutenticarUsuario:
-    """Valida e-mail e senha e emite um token de acesso assinado.
-
-    Quando o e-mail não existe, a senha ainda é comparada com um hash fictício.
-    Isso mantém o tempo de resposta parecido nos dois casos e impede que alguém
-    descubra quais e-mails estão cadastrados medindo a demora da resposta.
-    """
-
     def __init__(
         self, uow: UnidadeDeTrabalho, hash_senha: GeradorHashSenha, tokens: ServicoToken
     ) -> None:

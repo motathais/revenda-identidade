@@ -1,10 +1,3 @@
-"""Carregamento da chave privada usada para assinar os tokens.
-
-Em produção a chave é obrigatória e vem de um Secret (variável de ambiente ou
-arquivo montado). Em desenvolvimento e testes, se nada for informado, uma chave
-temporária é gerada na memória para não travar quem só quer rodar o projeto.
-"""
-
 import logging
 from pathlib import Path
 

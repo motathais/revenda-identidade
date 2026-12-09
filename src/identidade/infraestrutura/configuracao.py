@@ -1,9 +1,3 @@
-"""Configuração lida de variáveis de ambiente (ou de um arquivo .env local).
-
-O nome de cada variável é o nome do campo em maiúsculas. Por exemplo, o campo
-url_banco é lido da variável URL_BANCO.
-"""
-
 from functools import lru_cache
 from typing import Literal
 
