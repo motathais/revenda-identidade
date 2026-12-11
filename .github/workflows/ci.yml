@@ -18,7 +18,7 @@ jobs:
     name: Qualidade e testes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
@@ -62,7 +62,7 @@ jobs:
     env:
       URL_BANCO: postgresql+psycopg://ci:ci@localhost:5432/identidade
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -75,7 +75,7 @@ jobs:
     name: Imagem Docker
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Construir imagem
         run: docker build -t revenda/identidade:ci .
@@ -98,19 +98,19 @@ jobs:
     needs: [qualidade, migracoes, imagem]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: revenda-identidade
 
       - name: Baixar o outro serviço
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.repository_owner }}/${{ vars.REPO_VENDAS || 'revenda-vendas' }}
           path: revenda-vendas
           token: ${{ secrets.TOKEN_LEITURA_REPOS || github.token }}
 
       - name: Baixar o repositório da plataforma
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.repository_owner }}/${{ vars.REPO_PLATAFORMA || 'revenda-plataforma' }}
           path: revenda-plataforma
@@ -134,19 +134,19 @@ jobs:
     needs: [qualidade, migracoes, imagem]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: revenda-identidade
 
       - name: Baixar o outro serviço
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.repository_owner }}/${{ vars.REPO_VENDAS || 'revenda-vendas' }}
           path: revenda-vendas
           token: ${{ secrets.TOKEN_LEITURA_REPOS || github.token }}
 
       - name: Baixar o repositório da plataforma
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.repository_owner }}/${{ vars.REPO_PLATAFORMA || 'revenda-plataforma' }}
           path: revenda-plataforma
