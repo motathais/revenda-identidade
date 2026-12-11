@@ -1,9 +1,3 @@
-"""Objetos de entrada e saída dos casos de uso.
-
-Separam o formato que a aplicação expõe do formato interno das entidades. A saída
-nunca inclui o hash da senha e mostra o CPF apenas mascarado.
-"""
-
 from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID

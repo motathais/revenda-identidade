@@ -9,13 +9,6 @@ from identidade.dominio.erros import ErroConflito
 
 
 class UnidadeDeTrabalhoSqlAlchemy:
-    """Abre uma sessão por transação e descarta tudo que não foi confirmado.
-
-    Violações de unicidade do banco (por exemplo, dois cadastros simultâneos com o
-    mesmo e-mail) são convertidas em ErroConflito, um erro de domínio que a API já
-    sabe responder com 409.
-    """
-
     def __init__(self, fabrica_sessoes: sessionmaker[Session]) -> None:
         self._fabrica_sessoes = fabrica_sessoes
 

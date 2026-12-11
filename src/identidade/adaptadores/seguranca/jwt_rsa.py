@@ -1,15 +1,3 @@
-"""Emissão e validação de tokens JWT assinados com RS256.
-
-O serviço de identidade assina os tokens com a chave privada e publica apenas a
-chave pública no endpoint JWKS. O serviço de vendas busca essa chave pública e
-valida os tokens sozinho, sem consultar o banco de identidade e sem conhecer
-segredo nenhum. O token carrega somente o identificador do usuário e o papel,
-nenhum dado pessoal.
-
-Os nomes iss, aud, sub, iat, nbf, exp e jti são as claims padronizadas pela
-RFC 7519 e por isso ficam como estão. A claim "papel" é própria desta solução.
-"""
-
 import base64
 import hashlib
 import json

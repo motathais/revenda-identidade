@@ -6,8 +6,6 @@ from identidade.dominio.usuario import Usuario
 
 
 class CadastrarComprador:
-    """Cadastra um comprador. O cadastro é pré-requisito para comprar um veículo."""
-
     def __init__(
         self, uow: UnidadeDeTrabalho, hash_senha: GeradorHashSenha, relogio: Relogio
     ) -> None:

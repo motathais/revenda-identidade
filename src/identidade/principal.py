@@ -1,8 +1,3 @@
-"""Ponto de entrada do serviço de identidade.
-
-Execução: uvicorn --factory identidade.principal:criar_app
-"""
-
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 

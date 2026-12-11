@@ -1,10 +1,3 @@
-"""Objetos de valor do contexto de Identidade.
-
-Objetos de valor são imutáveis e se validam no momento da criação. Assim, qualquer
-instância de Email ou Cpf que circule pelo sistema já é garantidamente válida, e as
-regras de formato ficam concentradas em um único lugar.
-"""
-
 import re
 from dataclasses import dataclass
 from enum import StrEnum

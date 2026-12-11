@@ -9,13 +9,6 @@ registro = logging.getLogger(__name__)
 
 
 class GarantirAdministrador:
-    """Cria o usuário administrador inicial caso ele ainda não exista.
-
-    É executado na subida do serviço. A operação é idempotente: se o administrador
-    já existe, nada acontece. Se duas réplicas tentarem criar ao mesmo tempo, a
-    restrição de unicidade do banco garante que apenas uma consiga.
-    """
-
     def __init__(
         self, uow: UnidadeDeTrabalho, hash_senha: GeradorHashSenha, relogio: Relogio
     ) -> None:

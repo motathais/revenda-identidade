@@ -1,10 +1,3 @@
-"""Portas (interfaces) que a camada de aplicação espera do mundo externo.
-
-Os casos de uso dependem apenas destes contratos. Banco de dados, algoritmo de hash
-e emissão de tokens são detalhes implementados nos adaptadores, o que permite
-trocar qualquer um deles e testar os casos de uso com implementações em memória.
-"""
-
 from dataclasses import dataclass
 from datetime import datetime
 from types import TracebackType

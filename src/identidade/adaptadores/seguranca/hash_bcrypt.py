@@ -2,8 +2,6 @@ import bcrypt
 
 
 class HashSenhaBcrypt:
-    """Hash de senha com bcrypt. O custo (rodadas) é configurável por ambiente."""
-
     def __init__(self, rodadas: int = 12) -> None:
         self._rodadas = rodadas
 

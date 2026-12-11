@@ -1,10 +1,3 @@
-"""Raiz de composição: o único lugar que conhece as implementações concretas.
-
-O contêiner monta os casos de uso entregando a cada um as implementações das
-portas (repositório SQLAlchemy, bcrypt, JWT). Cada chamada cria uma nova unidade
-de trabalho, de modo que requisições diferentes nunca compartilham transação.
-"""
-
 from sqlalchemy.orm import Session, sessionmaker
 
 from identidade.adaptadores.persistencia.unidade_de_trabalho import UnidadeDeTrabalhoSqlAlchemy

@@ -1,8 +1,3 @@
-# syntax=docker/dockerfile:1.7
-# Imagem em dois estágios. O primeiro instala as dependências em um ambiente
-# virtual; o segundo copia apenas esse ambiente e o código, sem compiladores nem
-# cache do pip, e roda com usuário sem privilégios.
-
 FROM python:3.12-slim AS builder
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN python -m venv /opt/venv
